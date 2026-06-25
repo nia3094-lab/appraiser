@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aya — Profile & Projects</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf6f1;
+      --bark: #5c3d2e;
+      --dogwood: #e8a0a0;
+      --sage: #7a9e7e;
+      --ink: #2c2c2c;
+      --muted: #6b6b6b;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--bark);
+      color: #fff;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+
+    header .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--dogwood);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      margin: 0 auto 1.2rem;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+    }
+
+    header .tagline {
+      margin-top: 0.4rem;
+      font-style: italic;
+      opacity: 0.85;
+      font-size: 1.05rem;
+    }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--sage);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.7rem 1rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    section { margin-bottom: 3.5rem; }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--bark);
+      border-bottom: 2px solid var(--dogwood);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 580px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-card {
+      background: #fff;
+      border-left: 4px solid var(--dogwood);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+    }
+
+    .about-card h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .about-card p { font-size: 0.95rem; }
+
+    /* ── Expertise tags ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .tag {
+      background: var(--sage);
+      color: #fff;
+      border-radius: 20px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.82rem;
+      font-family: 'Trebuchet MS', sans-serif;
+    }
+
+    /* ── Projects ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .project-card .icon {
+      font-size: 1.8rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      color: var(--bark);
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .project-card .status {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-family: 'Trebuchet MS', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.7rem;
+      border-radius: 12px;
+      margin-top: 0.4rem;
+    }
+
+    .status.active   { background: #e6f4ea; color: #2d6a4f; }
+    .status.ongoing  { background: #fff3e0; color: #b05e00; }
+    .status.upcoming { background: #e8eaf6; color: #3949ab; }
+
+    .project-card a {
+      color: var(--bark);
+      font-size: 0.88rem;
+      text-underline-offset: 2px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid #e0d8d0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="avatar">🌸</div>
+  <h1>Aya</h1>
+  <p class="tagline">Healing stories. Authentically Aya.</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Connect</a>
+</nav>
+
+<main>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About</h2>
+    <p style="margin-bottom:1.2rem;">
+      I'm a changemaker at the intersection of fair housing, community flourishing, and human
+      development. My work spans appraisal bias reform, healthy aging, youth opportunity, and
+      economic independence — shaped by the full arc of lived experience: loss, resilience,
+      reinvention, and joy.
+    </p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Focus areas</h3>
+        <p>Fair housing · Appraisal equity · Community relations · Healthy aging · Youth career pathways</p>
+      </div>
+      <div class="about-card">
+        <h3>Background</h3>
+        <p>National reviewer of fair housing claims · HUD / PAVE / NFHTA trainer · New York Times changemaker in the appraisal industry</p>
+      </div>
+      <div class="about-card">
+        <h3>Skills</h3>
+        <p>Stakeholder engagement · Leadership & supervision · Appraisal assessment tool development · Excel · R Studio</p>
+      </div>
+      <div class="about-card">
+        <h3>Also known for</h3>
+        <p>Wedding planning · Interior design · Construction · Real estate · Coaching AG staff</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section id="expertise">
+    <h2>Expertise</h2>
+    <div class="tags">
+      <span class="tag">Appraisal Bias</span>
+      <span class="tag">Fair Housing</span>
+      <span class="tag">HUD / PAVE</span>
+      <span class="tag">NFHTA Training</span>
+      <span class="tag">Community Flourishing</span>
+      <span class="tag">Public Assistance → Independence</span>
+      <span class="tag">Nonprofit Partnerships</span>
+      <span class="tag">Resident Relations</span>
+      <span class="tag">Youth Education & Career</span>
+      <span class="tag">Healthy Aging</span>
+      <span class="tag">Event & Marketing Support</span>
+      <span class="tag">Volunteer Engagement</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="icon">🌸</div>
+        <h3>Dogwood Circle</h3>
+        <p>
+          A Substack publication rooted in authentic storytelling — grief, resilience, reinvention,
+          and the quiet power of healing. Written for women navigating their own turning points.
+        </p>
+        <span class="status active">Active</span>
+        <br />
+        <a href="https://dogwoodcircle.substack.com" target="_blank" rel="noopener">
+          dogwoodcircle.substack.com ↗
+        </a>
+      </div>
+
+      <div class="project-card">
+        <div class="icon">💬</div>
+        <h3>Ask Aya</h3>
+        <p>
+          An advisory platform drawing on decades of expertise in fair housing, appraisal equity,
+          community development, and human services — answering the questions others won't.
+        </p>
+        <span class="status ongoing">In Development</span>
+      </div>
+
+      <div class="project-card">
+        <div class="icon">⚖️</div>
+        <h3>Appraisal Equity Work</h3>
+        <p>
+          National-level reviewing, training, and tool development to eliminate bias in real
+          property appraisals — supporting government, law, nonprofit, and industry stakeholders.
+        </p>
+        <span class="status active">Active</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Connect -->
+  <section id="contact">
+    <h2>Connect</h2>
+    <p>
+      Interested in collaboration, speaking, training, or just a conversation?
+      Reach out via <a href="https://dogwoodcircle.substack.com" target="_blank" rel="noopener">Dogwood Circle on Substack</a>
+      or connect through the projects above.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Aya · Healing stories. Authentically Aya.</p>
+</footer>
+
+</body>
+</html>
